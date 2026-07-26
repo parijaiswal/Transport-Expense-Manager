@@ -3,6 +3,7 @@ import MainPage from './pages/MainPage';
 import AddExpense from './pages/expenseDashboard/AddExpense';
 import { BrowserRouter,Routes, Route } from 'react-router-dom';
 import ViewExp from './pages/expenseDashboard/ViewExp';
+import ViewDriver from './pages/driverDashboard/ViewDriver';
 import Home from './pages/Home';
 function App() {
   return(
@@ -12,6 +13,7 @@ function App() {
             <Route index element={<Home/>}/>
             <Route path="addexp" element={<AddExpense/>}/>
             <Route path="viewExp" element={<ViewExp/>}/>
+            <Route path="viewDriver" element={<ViewDriver/>}/>
           </Route>
         </Routes>
     </BrowserRouter>

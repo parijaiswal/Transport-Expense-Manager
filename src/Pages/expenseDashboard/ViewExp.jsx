@@ -52,7 +52,7 @@ function ViewExp(){
                             <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody className="h-78">
+                    <tbody className="h-80 divide-y divide-gray-200">
                         {filteredData.map((item,index)=>(
                             <tr key={index}>
                                 <td>{item.date}</td>
