@@ -43,7 +43,7 @@ function ViewExp(){
             <div className="border rounded-2xl border-gray-500 overflow-hidden mt-3">
                 <table className="table-auto w-full h-75 border-collapse border-spacing-0 text-center">
                     <thead>
-                        <tr className="border-b border-gray-300 h-15 bg-green-50 font-bold text-lg">
+                        <tr className="border-b-2 border-gray-500 h-15 bg-green-50 font-bold text-lg">
                             <th>Date</th>
                             <th>Truck No</th>
                             <th>Category</th>

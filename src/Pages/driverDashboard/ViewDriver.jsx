@@ -6,8 +6,12 @@ import { RiDeleteBin5Fill } from "react-icons/ri";
 import { useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import DriverInfo from "../../data/DriverInfo";
+import PopModel from "../../components/PopModel";
 function ViewDriver(){
     const [searchItem,UpdateSearchItem] = useState('');
+    const [popUp, setPopUp] = useState(false);
+    const [driver,selectedDriver] = useState(null);
+     const title = "Driver Information";
     const searchLabelList = (Data)=> {
         UpdateSearchItem(Data)
         console.log(searchItem)
@@ -44,6 +48,10 @@ function ViewDriver(){
         }
     }
 
+    const handlePopup = (item)=>{
+        setPopUp(true);
+        selectedDriver(item);
+    }
     return(
             <div>
                 <div className="pt-2.5 pb-3.5 text-2xl font-semibold">
@@ -64,9 +72,9 @@ function ViewDriver(){
                 </Link></div>
                 </div>
                      <div className="border rounded-2xl border-gray-500 overflow-hidden mt-3">
-                                    <table className="table-auto w-full h-75 border-collapse border-spacing-0 text-center ">
+                                    <table className="table-auto w-full h-75 border-collapse border-spacing-0 text-center">
                                         <thead>
-                                            <tr className="border-b border-gray-300 h-15 bg-green-50 font-bold text-lg">
+                                            <tr className="border-b-2 border-gray-500 h-15 bg-green-50 font-bold text-lg px-4 py-3">
                                                 <th>Driver Name</th>
                                                 <th>Phone No</th>
                                                 <th>Current Truck</th>
@@ -81,8 +89,11 @@ function ViewDriver(){
                                                     <td>{item.name}</td>
                                                     <td>{item.number}</td>
                                                     <td>{item.truckno}</td>
-                                                    <td className="w-30"><div className={` ${setColor(item.status)} ${setTextColor(item.status)} flex items-center justify-center rounded-lg h-6 font-semibold`}>{item.status}</div></td>
-                                                    <td><div className="flex flex-row justify-center text-lg gap-3"><button className="flex items-center justify-center border-2 w-8 border-gray-300 rounded-[5px] h-7 cursor-pointer hover:scale-105 hover:shadow-[1px_1px_1px_lightGreen]"><FaEye className="fill-current text-green-800"/></button></div></td>
+                                                    <td className="w-30"><div  className={` ${setColor(item.status)} ${setTextColor(item.status)} flex items-center justify-center rounded-lg h-6 font-semibold`}>{item.status}</div>
+                                                    </td>
+                                                    <td><div className="flex flex-row justify-center text-lg gap-3"><button onClick={() => handlePopup(item)} className="flex items-center justify-center border-2 w-8 border-gray-300 rounded-[5px] h-7 cursor-pointer hover:scale-105 hover:shadow-[1px_1px_1px_lightGreen]"><FaEye className="fill-current text-green-800"/></button></div>
+                                                    
+                                                    </td>
                                                     <td><div className="flex flex-row justify-center text-lg gap-3"><button className="flex items-center justify-center border-2 w-8 border-gray-300 rounded-[5px] h-7 cursor-pointer hover:scale-105 hover:shadow-[1px_1px_1px_lightGreen]"><FaEdit className="fill-current text-green-800"/></button><button className="flex items-center justify-center border-2 w-8 border-gray-300 rounded-[5px] h-7 cursor-pointer hover:scale-105 hover:shadow-[1px_1px_1px_lightGreen] transition-all ease-in"><RiDeleteBin5Fill className="fill-current text-green-800"/></button></div></td>
                                                 </tr>
                                             ))}
@@ -91,6 +102,11 @@ function ViewDriver(){
                                             </tr>
                                         </tbody>
                                     </table>
+
+                                    {popUp && (
+                                                <PopModel
+                                                    data={{setPopUp,driver, title }}/>
+                                            )}
                                 </div>
                 </div>
             </div>
