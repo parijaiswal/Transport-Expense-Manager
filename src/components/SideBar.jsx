@@ -1,5 +1,6 @@
 import { FaTruck } from "react-icons/fa";
 import { FiHome,FiPlusCircle,FiUsers,FiUserPlus,FiLogOut,FiCreditCard } from "react-icons/fi";
+import { FaRoute } from "react-icons/fa6";
 import { Link } from 'react-router-dom';
 import '../index.css';
 function SideBar(){
@@ -15,6 +16,7 @@ function SideBar(){
                     <Link to="/"><li className={navbardesgin}><FiHome /> DashBoard</li></Link>
                     <Link to="viewExp"><li className={navbardesgin}><FiPlusCircle /> Expenses</li></Link>
                    <Link to="viewDriver"><li className={navbardesgin}><FiUsers /> Drivers</li></Link> 
+                   <li className={navbardesgin}><FaRoute />Trip</li>
                     <li className={navbardesgin}><FiUserPlus /> Clients</li>
                     <li className={navbardesgin}><FiCreditCard /> Payments</li>
                 </ul>

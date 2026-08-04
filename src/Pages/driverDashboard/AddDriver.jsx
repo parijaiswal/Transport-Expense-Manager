@@ -33,10 +33,10 @@ function AddDriver() {
                     <div className={fieldDesign}><label>Truck Number</label>
                     <div className={iconDivDesign}><LuTruck className={iconDesign}/><input type="truckno" name="trcukno"  id="truckno"  placeholder="eg:- GJ01SB1234" className={`${inputDesign} w-77`} value={truckNo} onChange={(e) => setTruckNo(e.target.value)}  /></div></div></div>
                     <div className={fieldDesign}><label>Upload Driver License</label>
-                    <div className={iconDivDesign}><FaMoneyCheck className={iconDesign}/><input type="file"  className={`${inputDesign} w-160`} value={File} onChange={(e) => setFile(e.target.value)}/></div></div>
+                    <div className={iconDivDesign}><FaMoneyCheck className={iconDesign}/><input type="file"  className={`${inputDesign} w-160 file:rounded-md file:p-1 file:border-2 file:border-green-700 pt-2.5 file:w-auto file:text-[16px] file:font-semibold file:text-green-800 file:h-8.5`} value={File} onChange={(e) => setFile(e.target.value)}/></div></div>
 
                     <div className={fieldDesign}><label>Upload Driver Photo</label>
-                    <div className={iconDivDesign}><MdOutlinePhotoCameraFront className={iconDesign}/><input type="file"  className={`${inputDesign} w-160`} value={File} onChange={(e) => setFile(e.target.value)}/></div></div>
+                    <div className={iconDivDesign}><MdOutlinePhotoCameraFront className={iconDesign}/><input type="file"  className={`${inputDesign} w-160  file:rounded-md file:p-1 file:border-2 file:border-green-700 pt-2.5 file:w-auto file:text-[16px] file:font-semibold file:text-green-800 file:h-8.5`} value={File} onChange={(e) => setFile(e.target.value)}/></div></div>
                      <div className={fieldDesign}><label>Enter Salary(Per Month)</label>
                     <div className={iconDivDesign}><FaMoneyBillWave className={iconDesign}/><input type="salary" name="salary"  id="salary"  placeholder="eg:- 15000" className={`${inputDesign} w-160`} value={sal} onChange={(e) => setSal(e.target.value)}  /></div></div>
 
