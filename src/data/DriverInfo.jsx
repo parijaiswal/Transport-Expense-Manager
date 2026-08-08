@@ -8,9 +8,9 @@
         },
         {
             id:2,
-            name:"Kalu Singh",
+            name:"Rajesh kundra",
             number: "8887770000",
-            status: "On Trip",
+            status: "No work",
             truckno: "GJ01AB8772",
         },
         {
