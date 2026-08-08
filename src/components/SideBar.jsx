@@ -16,7 +16,7 @@ function SideBar(){
                     <Link to="/"><li className={navbardesgin}><FiHome /> DashBoard</li></Link>
                     <Link to="viewExp"><li className={navbardesgin}><FiPlusCircle /> Expenses</li></Link>
                    <Link to="viewDriver"><li className={navbardesgin}><FiUsers /> Drivers</li></Link> 
-                   <li className={navbardesgin}><FaRoute />Trip</li>
+                    <Link to="viewTrip"><li className={navbardesgin}><FaRoute />Trip</li></Link>
                     <li className={navbardesgin}><FiUserPlus /> Clients</li>
                     <li className={navbardesgin}><FiCreditCard /> Payments</li>
                 </ul>

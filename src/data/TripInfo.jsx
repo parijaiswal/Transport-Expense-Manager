@@ -1,14 +1,11 @@
-import { FaRoute } from "react-icons/fa";
-import { TbSteeringWheel } from "react-icons/tb";
-import { FaPersonWalkingLuggage } from "react-icons/fa6";
-import { MdOutlinePeopleAlt } from "react-icons/md";
-import { RiErrorWarningLine } from "react-icons/ri";
+import { TbRoute, TbTruckDelivery } from "react-icons/tb";
+import { MdPendingActions } from "react-icons/md";
 function DriverData(){
 const driverData = [
      {
                 title: "Total Trips",
                 number:"15",
-                icon: <MdOutlinePeopleAlt />,
+                icon: <TbRoute />,
                 iconColorBg: "bg-green-300",
                 iconColor:"text-green-900",
                 shadowColor: "shadow-[0_0_15px_green]",
@@ -16,7 +13,7 @@ const driverData = [
             {
                 title: "On Way Trips",
                 number: 8,
-                icon: <FaRoute />,
+                icon: <TbTruckDelivery />,
                 iconColorBg: "bg-blue-300",
                 iconColor: "text-blue-900",
                 shadowColor: "shadow-[0_0_15px_blue]",
@@ -24,19 +21,22 @@ const driverData = [
             {
                 title: "Pending Trips",
                 number:4,
-                icon: <FaPersonWalkingLuggage />,
+                icon: <MdPendingActions />,
                 iconColorBg: "bg-purple-300",
                 iconColor: "text-purple-900",
                 shadowColor: "shadow-[0_0_15px_purple]",
             },
+
             {
-                title: "Total Trips",
-                number: 3,
-                icon: <RiErrorWarningLine />,
-                iconColorBg: "bg-orange-300",
-                iconColor: "text-orange-900",
-                shadowColor: "shadow-[0_0_15px_orange]",
-            }
+                title: "Total Bills",
+                number:"₹95000",
+                icon: <MdPendingActions />,
+                iconColorBg: "bg-purple-300",
+                iconColor: "text-purple-900",
+                shadowColor: "shadow-[0_0_15px_purple]",
+            },
+            
+            
 
 ];
 return driverData;

@@ -22,7 +22,7 @@ function Home(){
             </div>
             </div>  
              <CardInfo data={CardData()}/> 
-             <div className="flex flex-row justify-center items-center mt-8 gap-25 h-auto mr-4">
+             <div className="flex flex-row justify-center items-center mt-8 gap-25 h-auto mr-4 mb-4">
             <RecentExpenses />
              <Recenttrip/>
              </div>
