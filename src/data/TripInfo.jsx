@@ -1,4 +1,4 @@
-import { TbRoute, TbTruckDelivery } from "react-icons/tb";
+import { TbRoute, TbTruckDelivery, TbReceiptRupee} from "react-icons/tb";
 import { MdPendingActions } from "react-icons/md";
 function DriverData(){
 const driverData = [
@@ -30,9 +30,9 @@ const driverData = [
             {
                 title: "Total Bills",
                 number:"₹95000",
-                icon: <MdPendingActions />,
-                iconColorBg: "bg-purple-300",
-                iconColor: "text-purple-900",
+                icon: <TbReceiptRupee />,
+                iconColorBg: "bg-pink-300",
+                iconColor: "text-pink-900",
                 shadowColor: "shadow-[0_0_15px_purple]",
             },
             

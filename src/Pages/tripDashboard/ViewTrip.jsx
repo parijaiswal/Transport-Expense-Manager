@@ -8,6 +8,8 @@ import PopModel from "../../components/PopModel";
 import TripInfo from "../../data/TripInfo";
 import tripData from "../../data/TripData";
 
+
+
 function viewTrip(){
 
      const [searchItem,UpdateSearchItem] = useState('');
@@ -44,7 +46,7 @@ function viewTrip(){
                     value={searchItem} onChange={(e) => searchLabelList(e.target.value)}/>
                     </div>
                 <div><Link to="/addTrip">
-                <button className="w-50 h-10 bg-[#42813f] whitespace-nowrap text-white font-medium border-none rounded-[10px] px-8 py-5 text-[17px] cursor-pointer flex items-center gap-2 hover:bg-[#1f5c1bcc] hover:shadow-[2px_2px_2px_2px_rgba(168,224,91,0.696)] transition-all ease-in hover:scale-105"><FaPlus/> Add Trip</button>
+                <button className="w-50 h-10 bg-[#42813f] whitespace-nowrap text-white font-medium border-none rounded-[10px] px-8 py-5 text-[17px] cursor-pointer flex items-center justify-center gap-2 hover:bg-[#1f5c1bcc] hover:shadow-[2px_2px_2px_2px_rgba(168,224,91,0.696)] transition-all ease-in hover:scale-105"><FaPlus/> Add Trip</button>
                 </Link></div>
                 </div>
                      <div className="border rounded-2xl border-gray-500 overflow-hidden mt-3">
@@ -65,7 +67,7 @@ function viewTrip(){
                                                     <td>{item.driver}</td>
                                                     <td>{item.from}-{item.dest}</td>
                                                     <td>{item.client}</td>
-                                                    <td>{item.dis}</td>
+                                                    <td>{item.dis} km</td>
                                                     <td>{item.bill_amt}</td>
                                                     {/* <td className="w-30"><div  className={` ${setColor(item.status)} ${setTextColor(item.status)} flex items-center justify-center rounded-lg h-6 font-semibold`}>{item.status}</div>
                                                     </td> */}

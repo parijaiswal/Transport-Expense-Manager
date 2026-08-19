@@ -37,7 +37,7 @@ function ViewExp(){
                     value={searchItem} onChange={(e) => searchLabelList(e.target.value)}/>
                     </div>
                 <div><Link to="/addexp">
-                <button className="w-50 h-10 bg-[#42813f] whitespace-nowrap text-white font-medium border-none rounded-[10px] px-8 py-5 text-[17px] cursor-pointer flex items-center gap-2 hover:bg-[#1f5c1bcc] hover:shadow-[2px_2px_2px_2px_rgba(168,224,91,0.696)] transition-all ease-in hover:scale-105"><FaPlus/> Add Expenses</button>
+                <button className="w-50 h-10 bg-[#42813f] whitespace-nowrap text-white font-medium border-none rounded-[10px] px-8 py-5 text-[17px] cursor-pointer flex items-center justify-center gap-2 hover:bg-[#1f5c1bcc] hover:shadow-[2px_2px_2px_2px_rgba(168,224,91,0.696)] transition-all ease-in hover:scale-105"><FaPlus/> Add Expenses</button>
                 </Link></div>
             </div>
             <div className="border rounded-2xl border-gray-500 overflow-hidden mt-3">
