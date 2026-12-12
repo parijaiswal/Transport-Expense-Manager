@@ -5,6 +5,7 @@ import { FaRupeeSign } from "react-icons/fa";
 import { PiTruckDuotone,PiGasPumpBold, PiReceiptLight  } from "react-icons/pi";
 import { RxReset } from "react-icons/rx";
 import { GiHomeGarage } from "react-icons/gi";
+import DropDown from "../../components/DropDown";
 function AddExpense() {
     const inputDesign = "border-1 p-2 pl-9 text-semibold mt-2 pt-0.5 rounded-[10px] bg-neutral-50 ";
     const fieldDesign = "text-semibold text-lg flex flex-col pb-2";
@@ -17,6 +18,11 @@ function AddExpense() {
     const [place, setPlace] = useState("");
     const [garageName, setGarageName] = useState("");
     const [driverName, setDriverName] = useState("");
+    const expenseList = ["fuel","challan","salary","repair","tolltax"];
+
+    const handlleOption = (data) =>{
+        setCategory(data);
+    };
     const renderConditionalFields = () => {
         if (category === "challan") {
             return (
@@ -64,15 +70,9 @@ function AddExpense() {
             <div className="rounded-xl border-2 border-gray-300 w-170 p-6 shadow-[0_0_15px_#1e8d3833] bg-white h-140">
                 <div className="text-center font-semibold text-2xl flex items-center gap-3"><div className="bg-green-100 w-9 h-9 flex justify-center items-center rounded-[5px]"><TbReceiptRupee className="text-green-700 stroke-current"/></div> Add Expense</div> 
                 <form>
-                    <div className={fieldDesign}>
+                    <div className="flex items-start flex-col text-semibold text-lg pb-2">
                     <label>Category</label> 
-                    <select id="category" name="category" className={inputDesign} value={category} onChange={(e) => setCategory(e.target.value)}>
-                        <option value="fuel">Fuel</option>
-                        <option value="challan">Challan</option>
-                        <option value="repair">Truck Repair</option>
-                        <option value="salary">Driver Salary</option>
-                        <option value="tolltax">Toll Tax</option>
-                    </select>
+                        <DropDown options={expenseList} onSelect={handlleOption}/>
                     </div>
                     
                     
