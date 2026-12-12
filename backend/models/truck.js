@@ -15,7 +15,7 @@ const truckSchema = new mongoose.Schema({
     type:{
         type: String,
         required: true,
-        enum: [trailer, truck, container],
+        enum: ["trailer", "truck", "container"],
     },
     FuelTankCapacity:{
         type: Number,
