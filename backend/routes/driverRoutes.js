@@ -9,8 +9,7 @@ router.get('/',async (req,res)=>{
         res.status(200).json(data);
     }
     catch(err){
-        console.log(err);
-        res.status(500).json({error:"Internal server error"});
+        next(err);
     }
 });
 
@@ -23,16 +22,15 @@ router.post('/',async (req,res)=>{
         res.status(201).json(response);
     }
     catch(err){
-        console.log(err);
-        res.status(500).json({error:"Internal server error"});
+        next(err);
     }
 });
 
 router.put('/:id',async(req,res)=>{
     try{
         const driverId = req.params.id;
-        const updatedData = req.body;
-        const response = await Driver.findByIdAndUpdate(driverId,updatedData,
+        const newData = req.body;
+        const response = await Driver.findByIdAndUpdate(driverId,newData,
                 { new: true, runValidators: true }
             );
         if(!response){
@@ -42,8 +40,7 @@ router.put('/:id',async(req,res)=>{
         res.status(200).json(response);
     }
     catch(err){
-        console.log(err);
-        res.status(500).json({error:'Internal server error'});
+       next(err);
     }
 });
 
@@ -59,8 +56,7 @@ router.delete('/:id',async(req,res)=>{
 
     }
     catch(err){
-        console.log(err);
-        res.status(500).json({error:'Internal server error'});
+        next(err);
     }
 });
 

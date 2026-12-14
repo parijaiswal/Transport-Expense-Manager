@@ -8,8 +8,7 @@ router.get('/',async(req,res)=>{
         res.status(200).json(data);
     }
     catch(err){
-        console.log(err);
-        res.status(500).json({error:'Internal server error'});
+        next(err);
     }
 });
 router.post('/',async(req,res)=>{
@@ -21,8 +20,7 @@ router.post('/',async(req,res)=>{
         res.status(201).json(response);
     }
     catch(err){
-        console.log(err);
-        res.status(500).json({error:'Internal server error'});
+        next(err);
     }
 });
 
@@ -39,8 +37,7 @@ router.put('/:id',async(req,res)=>{
         res.status(200).json(response);
     }
     catch(err){
-        console.log(err);
-        res.status(500).json({error: 'Internal server error'});
+        next(err);
     }
 });
 
@@ -55,8 +52,7 @@ router.delete('/:id',async(req,res)=>{
         res.status(200).json(response);m
     }
     catch(err){
-        console.log(err);
-        res.status(500).json({error:'Internal server error'});
+        next(err);
     }
 })
 
