@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Driver = require('../models/driver');
-router.get('/',async (req,res)=>{
+router.get('/',async (req,res,next)=>{
     try{
         console.log("GET DRIVER ROUTE HIT");
         const data = await Driver.find();
@@ -13,7 +13,7 @@ router.get('/',async (req,res)=>{
     }
 });
 
-router.post('/',async (req,res)=>{
+router.post('/',async (req,res,next)=>{
     try{
         const data = req.body;
         const newDriver = new Driver(data);
@@ -26,12 +26,13 @@ router.post('/',async (req,res)=>{
     }
 });
 
-router.put('/:id',async(req,res)=>{
+router.put('/:id',async(req,res,next)=>{
     try{
         const driverId = req.params.id;
         const newData = req.body;
         const response = await Driver.findByIdAndUpdate(driverId,newData,
-                { new: true, runValidators: true }
+                { returnDocument: 'after',
+                 runValidators: true }
             );
         if(!response){
             return res.status(404).json({error:'Driver not found'});
@@ -44,7 +45,7 @@ router.put('/:id',async(req,res)=>{
     }
 });
 
-router.delete('/:id',async(req,res)=>{
+router.delete('/:id',async(req,res,next)=>{
     try{
         const driverId = req.params.id;
         const response = await Driver.findByIdAndDelete(driverId);

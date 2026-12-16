@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Truck = require('../models/truck');
-router.get('/',async(req,res)=>{
+router.get('/',async(req,res,next)=>{
     try{
         const data = await Truck.find();
         console.log('Data fetched successfully');
@@ -11,7 +11,7 @@ router.get('/',async(req,res)=>{
         next(err);
     }
 });
-router.post('/',async(req,res)=>{
+router.post('/',async(req,res,next)=>{
     try{
         const data = req.body;
         const newTruck = new Truck(data);
@@ -24,12 +24,13 @@ router.post('/',async(req,res)=>{
     }
 });
 
-router.put('/:id',async(req,res)=>{
+router.put('/:id',async(req,res,next)=>{
     try{
         const truckId = req.params.id;
         const newData = req.body;
         const response = await Truck.findByIdAndUpdate(truckId,newData,
-                        { new: true, runValidators: true });
+                        { returnDocument: 'after',
+                             runValidators: true });
         if(!response){
             return res.status(404).json({error:'Driver not found'});
         }
@@ -41,7 +42,7 @@ router.put('/:id',async(req,res)=>{
     }
 });
 
-router.delete('/:id',async(req,res)=>{
+router.delete('/:id',async(req,res,next)=>{
     try{
         const truckId = req.params.id;
         const response = Truck.findByIdAndDelete(truckId);
