@@ -1,6 +1,7 @@
 const express = require('express');
 const DriverDocument = require('../models/driver_document');
 const Driver = require('../models/driver');
+const CompanyInformation = require('../models/companyInformation');
 const router = express.Router();
 router.get('/',async(req,res,next)=>{
     try{
@@ -20,7 +21,7 @@ router.post('/',async(req,res,next)=>{
             return res.status(404).json({error:'Inserted Driver id does not exists'});
         }
         const data = req.body;
-        const newDriverDocument = DriverDocument(data);
+        const newDriverDocument = new DriverDocument(data);
         const response = await newDriverDocument.save()
         console.log("Data saved successfully");
         res.status(201).json(response);

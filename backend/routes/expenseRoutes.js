@@ -1,7 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const Expense = require('../models/expense');
-
+const Trip = require('../models/trip');
+const Truck = require('../models/truck');
+const Driver = require('../models/driver');
 router.get('/',async(req,res,next)=>{
     try{
         const data = await Expense.find();
@@ -12,6 +14,75 @@ router.get('/',async(req,res,next)=>{
         next(err);
     }
 });
+
+
+router.post('/', async (req, res, next) => {
+    try {
+        const { truckId, tripId, driverId } = req.body;
+        const truckExists = truckId !== undefined ? await Truck.exists({ _id: truckId }) : true;
+        const tripExists = tripId !== undefined ? await Trip.exists({ _id: tripId }) : true;
+        const driverExists = driverId !== undefined ? await Driver.exists({ _id: driverId }) : true;
+        if (!truckExists) {
+            return res.status(404).json({ error: 'Truck not found' });
+        }
+        if (!tripExists) {
+            return res.status(404).json({ error: 'Trip not found' });
+        }
+        if (!driverExists) {
+            return res.status(404).json({ error: 'Driver not found' });
+        }
+        const data = req.body;
+        const newExpense = Expense(data);
+        const response = await newExpense.save();
+        res.status(201).json(response);
+    } catch (err) {
+        next(err);
+    }
+});
+
+
+router.put('/:id', async (req, res, next) => {
+    try {
+        const expenseId = req.params.id;
+        if (req.body.category !== undefined) {
+            return res.status(422).json({
+                error: 'Expense category cannot be changed'
+            });
+        }
+        const expense = await Expense.findById(expenseId);
+        if (!expense) {
+            return res.status(404).json({
+                error: 'Expense not found'
+            });
+        }
+        const { truckId, tripId, driverId } = req.body;
+        const truckExists = truckId !== undefined? await Truck.exists({ _id: truckId }) : true;
+        const tripExists = tripId !== undefined ? await Trip.exists({ _id: tripId }) : true;
+        const driverExists = driverId !== undefined? await Driver.exists({ _id: driverId }) : true;
+
+        if (!truckExists) {
+            return res.status(404).json({ error: 'Truck not found' });
+        }
+        if (!tripExists) {
+            return res.status(404).json({ error: 'Trip not found' });
+        }
+        if (!driverExists) {
+            return res.status(404).json({ error: 'Driver not found' });
+        }
+        const allowedFields = ['amount','date','description','truckId', 'tripId','driverId','petrolPumpName','challanLocation','garageName','tollPlazaName'];
+        for (const field of allowedFields) {
+            if (req.body[field] !== undefined) {
+                expense[field] = req.body[field];
+            }
+        }
+        const response = await expense.save();
+        res.status(200).json(response);
+
+    } catch (err) {
+        next(err);
+    }
+});
+
 
 
 router.delete('/:id',async(req,res,next)=>{

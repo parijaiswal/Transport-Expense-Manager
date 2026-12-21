@@ -1,7 +1,9 @@
 const express = require('express');
 const Invoice = require('../models/invoice');
-const routes = express.Router();
-routes.get('/',async(req,res,next)=>{
+const router = express.Router();
+const CompanyInformation = require('../models/companyInformation');
+const Trip = require('../models/trip');
+router.get('/',async(req,res,next)=>{
     try{
         const data = await Invoice.find();
         console.log("Data fetched successfully");
@@ -12,12 +14,64 @@ routes.get('/',async(req,res,next)=>{
     }
 });
 
-routes.delete('/:id',async(req,res,next)=>{
+router.post('/',async(req,res,next)=>{
+    try{
+        const gstNumber = await CompanyInformation.findOne().select('companyGSTNumber -_id');
+        if(!gstNumber){
+            return res.status(404).json({error: 'Company gstNumber information not found'});
+        }
+        const tId = req.body.tripId;
+        const tripExists = await Trip.exists({_id: tId});
+        if(!tripExists){
+            return res.status(404).json({error:'Inserted Trip id does not exists'});
+        }
+        const { amount, date, clientGSTNumber, clientId, status, tripId } = req.body;
+        const data = {amount, date, clientGSTNumber, clientId, status, tripId};
+        const newInvoice = new Invoice({...data, companyGSTNumber: gstNumber.companyGSTNumber});
+        const response = await newInvoice.save();
+        console.log("Data saved successfully");
+        res.status(201).json(response);
+    }
+    catch(err){
+        next(err);
+    }
+});
+
+
+router.put('/:id',async(req,res,next)=>{
+    try{
+        const invoiceId = req.params.id;
+        const tripId = req.body.tripId;
+        const tripExists = tripId !== undefined ? await Trip.exists({ _id: tripId}):true;
+        if(!tripExists){
+            return res.status(404).json({error:'Inserted Trip id does not exists'});
+        }
+        const gstNumber = req.body.companyGSTNumber;
+        if(gstNumber !== undefined){
+            return res.status(422).json({error:'GST Number can not be updated'});
+        }
+        const newData = req.body;
+        const response = await Invoice.findByIdAndUpdate(invoiceId,newData,{
+            returnDocument: 'after',
+            runValidators: true,
+        });
+        if(!response){
+            return res.status(404).json({error:'Invoice not found'});
+        }
+        console.log("Data updated successfully");
+        res.status(200).json(response);
+    }
+    catch(err){
+        next(err);
+    }
+});
+
+router.delete('/:id',async(req,res,next)=>{
     try{
         const invoiceId = req.params.id;
         const response = await Invoice.findByIdAndDelete(invoiceId);
         if(!response){
-            return res.status(404).json(response);
+            return res.status(404).json({error:'Invoice not found'});
         }
         console.log("Data deleted successfully");
         res.status(200).json(response);
@@ -27,4 +81,4 @@ routes.delete('/:id',async(req,res,next)=>{
     }
 })
 
-module.exports = routes;
+module.exports = router;
