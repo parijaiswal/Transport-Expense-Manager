@@ -2,7 +2,6 @@ const express = require('express');
 const DriverDocument = require('../models/driver_document');
 const Driver = require('../models/driver');
 const router = express.Router();
-
 router.get('/',async(req,res,next)=>{
     try{
         const data = await DriverDocument.find();
@@ -13,7 +12,6 @@ router.get('/',async(req,res,next)=>{
         next(err);
     }
 });
-
 router.post('/',async(req,res,next)=>{
     try{
         const driverId = req.body.driverId;

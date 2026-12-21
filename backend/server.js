@@ -3,6 +3,10 @@ const driverRoutes = require('./routes/driverRoutes.js');
 const truckRoutes = require('./routes/truckRoutes.js');
 const clientRoutes = require('./routes/clientRoutes.js');
 const tripRoutes = require('./routes/tripRoutes.js');
+const expenseRoutes = require('./routes/expenseRoutes.js');
+const driverdocumentRoutes = require('./routes/driverDocumentRoutes.js');
+const invoiceRoutes = require('./routes/invoiceRoutes.js');
+const companyInformationRoutes = require('./routes/companyInformationRoutes.js');
 const app = express();
 const db = require('./db.js');
 app.use(express.json());
@@ -19,7 +23,10 @@ app.use('/driver',driverRoutes);
 app.use('/truck',truckRoutes);
 app.use('/client',clientRoutes);
 app.use('/trip',tripRoutes);
-
+app.use('/expense',expenseRoutes);
+app.use('/driverdocument',driverdocumentRoutes);
+app.use('/invoice',invoiceRoutes);
+app.use('/companyInformation',companyInformationRoutes);
 app.get('/',(req,res)=>{
     res.json({mess:'Welcome to my first api'});
 });
