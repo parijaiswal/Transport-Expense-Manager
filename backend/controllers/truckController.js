@@ -11,6 +11,20 @@ const getTruck = async(req,res,next)=>{
         }
 };
 
+const getTruckById = async(req,res,next) =>{
+    try{
+        const data = await Truck.findById(req.params.id);
+        if(!data){
+            return res.status(404).json({error:'Truck not found'});
+        }
+        console.log("data fetched scuccessfully");
+        res.status(200).json(data);
+    }
+    catch(err){
+        next(err);
+    }
+}
+
 const createTruck = async(req,res,next)=>{
     try{
         const data = req.body;
@@ -45,12 +59,12 @@ const updateTruck = async(req,res,next)=>{
 const deleteTruck = async(req,res,next)=>{
      try{
         const truckId = req.params.id;
-        const response = Truck.findByIdAndDelete(truckId);
+        const response = await Truck.findByIdAndDelete(truckId);
         if(!response){
             return res.status(404).json({message:'Driver not found'});
         }
         console.log("Data deleted successfully");
-        res.status(200).json(response);m
+        res.status(200).json(response);
     }
     catch(err){
         next(err);
@@ -59,6 +73,7 @@ const deleteTruck = async(req,res,next)=>{
 
 module.exports = {
     getTruck,
+    getTruckById,
     createTruck,
     updateTruck,
     deleteTruck,

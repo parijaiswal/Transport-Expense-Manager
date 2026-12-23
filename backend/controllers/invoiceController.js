@@ -13,6 +13,21 @@ const getInvoice = async(req,res,next) => {
     }
 };
 
+const getInvoiceById = async(req,res,next) =>{
+    try{
+        const data = await Invoice.findById(req.params.id);
+        if(!data){
+            return res.status(404).json({error:'Invoice not found'});
+        }
+        console.log('Data fetched sucessfully');
+        res.status(200).json(data);
+    }
+    catch(err){
+        next(err);
+    }
+}
+
+
 const createInvoice = async(req,res,next) => {
     try{
         const gstNumber = await CompanyInformation.findOne().select('companyGSTNumber -_id');
@@ -82,6 +97,7 @@ const deleteInvoice = async(req,res,next) => {
 
 module.exports = {
     getInvoice,
+    getInvoiceById,
     createInvoice,
     updateInvoice,
     deleteInvoice,

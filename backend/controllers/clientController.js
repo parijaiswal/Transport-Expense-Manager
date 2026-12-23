@@ -12,6 +12,20 @@ const getClient = async(req,res,next)=>{
     }
 };
 
+const getClientById = async(req,res,next) =>{
+    try{
+        const data = await Client.findById(req.params.id);
+        if(!data){
+            return res.status(404).json({error:'Client not found'});
+        }
+        console.log("data fetched scuccessfully");
+        res.status(200).json(data);
+    }
+    catch(err){
+        next(err);
+    }
+}
+
 const createClient = async(req,res,next)=>{
      try{
         const data = req.body;
@@ -62,6 +76,7 @@ const deleteClient = async(req,res,next)=>{
 
 module.exports = {
     getClient,
+    getClientById,
     createClient,
     updateClient,
     deleteClient,

@@ -15,6 +15,21 @@ const getTrip = async(req,res,next)=>{
     }
 };
 
+const getTripById = async(req,res,next) =>{
+    try{
+        const data =  await Trip.findById(req.params.id);
+        if(!data){
+            return res.status(404).json({error:'Trip not found'});
+        }
+        console.log('Data fetched sucessfully');
+        res.status(200).json(data);
+    }
+    catch(err){
+        next(err);
+    }
+}
+
+
 const createTrip = async(req,res,next) => {
      try{
         const refs = {
@@ -102,6 +117,7 @@ const deleteTrip = async(req,res,next) =>{
 
 module.exports = {
     getTrip,
+    getTripById,
     createTrip,
     updateTrip,
     deleteTrip,

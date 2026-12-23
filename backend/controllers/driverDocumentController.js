@@ -11,6 +11,19 @@ const getDriverDocument = async(req,res,next) => {
     }
 };
 
+const getDriverDocumentById = async(req,res,next) => {
+    try{
+        const data = await DriverDocument.findById(req.params.id);
+        if(!data){
+            return res.status(404).json({error:'Driver Document not found'});
+        }
+        console.log("Data fetched successfully");
+        res.status(200).json(data);
+    }
+    catch(err){
+        next(err);
+    }
+};
 const createDriverDocument = async(req,res,next) =>{
      try{
         const driverId = req.body.driverId;
@@ -70,6 +83,7 @@ const deleteDriverDocument = async(req,res,next) => {
 
 module.exports = {
     getDriverDocument,
+    getDriverDocumentById,
     createDriverDocument,
     updateDriverDocument,
     deleteDriverDocument,

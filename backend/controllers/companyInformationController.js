@@ -10,7 +10,6 @@ const getCompanyInformation = async(req,res,next)=>{
         next(err);
     }
 };
-
 const createCompanyInformation = async(req,res,next)=>{
      try{
         const existingInfo = await CompanyInformation.exists({});
