@@ -1,103 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const Trip = require('../models/trip');
-const Driver = require('../models/driver');
-const Truck = require('../models/truck');
-const Client = require('../models/client');
-router.get('/',async(req,res,next)=>{
-    try{
-    const data = await Trip.find();
-    console.log("Data fetched sucessfully");
-    res.status(200).json(data);
-    }
-    catch(err){
-        next(err);
-    }
-});
+const {getTrip,createTrip,updateTrip,deleteTrip} = require('../controllers/tripController');
 
-router.post('/',async(req,res,next)=>{
-    try{
-        const refs = {
-            driverId:req.body.driverId,
-            clientId:req.body.clientId,
-            truckId:req.body.truckId,
-        };
-        const [driverExist,clientExist,truckExist] = await Promise.all([
-            Driver.exists({ _id: refs.driverId }),
-            Client.exists({ _id: refs.clientId }),
-            Truck.exists({ _id: refs.truckId }),
-        ]);
-        if(!driverExist){
-           return res.status(404).json({error:'Inserted DriverId does not exists'});
-        }
-        if(!clientExist){
-            return res.status(404).json({error:'Inserted ClientId does not exists'});
-        }
-        if(!truckExist){
-            return res.status(404).json({error:'Inserted TruckId does not exists'});
-        }
-        const data = req.body;
-        const newTrip = new Trip(data);
-        const response = await newTrip.save();
-        console.log("Data saved sucessfully");
-        res.status(201).json(response);
-    }
-    catch(err){
-        next(err);
-    }
-});
-
-router.put('/:id',async(req,res,next)=>{
-    try{
-        const tripId = req.params.id;
-        const refs = {
-            driverId:req.body.driverId,
-            clientId:req.body.clientId,
-            truckId:req.body.truckId,
-        }
-        const [driverExist,clientExist,truckExist]= await Promise.all([
-            refs.driverId !== undefined ? Driver.exists({ _id: refs.driverId}):true,
-            refs.clientId !== undefined ? Client.exists({ _id: refs.clientId}):true,
-            refs.truckId !== undefined ? Truck.exists({ _id: refs.truckId}):true,
-        ]);
-        if(!driverExist){
-           return res.status(404).json({error:'Provided DriverId does not exists'});
-        }
-        if(!clientExist){
-            return res.status(404).json({error:'Provided ClientId does not exists'});
-        }
-        if(!truckExist){
-            return res.status(404).json({error:'Provided TruckId does not exists'});
-        }
-        const newData = req.body;
-        const response = await Trip.findByIdAndUpdate(tripId,newData,{
-            returnDocument: 'after',
-            runValidators: true,
-        });
-        if(!response){
-            return res.status(404).json({error:'Trip not found'});
-        }
-        console.log("Data updated sucsessfully");
-        res.status(200).json(response);
-    }
-    catch(err){
-        next(err);
-    }
-});
-
-router.delete('/:id',async(req,res,next)=>{
-    try{
-        const tripId = req.params.id;
-        const response = await Trip.findByIdAndDelete(tripId);
-        if(!response){
-            return res.status(404).json({error:'Trip not found'});
-        }
-        console.log('Data deleted successfully');
-        res.status(200).json(response);
-    }
-    catch(err){
-        next(err);
-    }
-});
+router.route('/').get(getTrip)
+router.route('/').post(createTrip);
+router.route('/:id').put(updateTrip);
+router.route('/:id').delete(deleteTrip);
 
 module.exports= router;
